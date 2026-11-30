@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F2F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030826" media="(prefers-color-scheme: dark)">
+<title>El Panorama — 30/11/2026</title>
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="apple-touch-icon" href="../icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Estructura original del panorama, con la estética de Goyete (goyete.uy):
+     azul noche + coral + azul acero, Playfair Display donde va serif y
+     Lexend donde va sans. Modo claro = la misma paleta en papel. */
+  :root {
+    --fondo: #F2F2F2;
+    --tarjeta: #ffffff;
+    --tinta: #030826;
+    --tinta-suave: #4A5573;
+    --borde: #E0E0E0;
+    --acento: #F14C4B;
+    --acento-texto: #C93938;
+    --acento-suave: rgba(241, 76, 75, .10);
+    --grilla: rgba(3, 8, 38, .05);
+    --sombra: 0 1px 3px rgba(3, 8, 38, .06), 0 4px 14px rgba(3, 8, 38, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #030826;
+      --tarjeta: #0C1132;
+      --tinta: #F2F2F2;
+      --tinta-suave: #7A8FB5;
+      --borde: #1D2347;
+      --acento: #F14C4B;
+      --acento-texto: #F4706F;
+      --acento-suave: rgba(241, 76, 75, .14);
+      --grilla: rgba(255, 255, 255, .035);
+      --sombra: 0 1px 3px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--fondo);
+    background-image:
+      linear-gradient(var(--grilla) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grilla) 1px, transparent 1px);
+    background-size: 72px 72px;
+    color: var(--tinta);
+    font-family: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .cabecera { padding: 26px 18px 14px; text-align: center; }
+  .marca {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 34px; font-weight: 700; letter-spacing: -.5px;
+  }
+  .marca span { color: var(--acento); }
+  .fecha-dia {
+    margin-top: 4px; color: var(--tinta-suave);
+    font-size: 14px;
+  }
+  .aviso-historico {
+    margin: 10px auto 0; display: inline-block;
+    background: var(--acento-suave); color: var(--acento-texto);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .aviso-historico a { text-decoration: underline; }
+
+  nav.chips {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 8px; overflow-x: auto;
+    padding: 10px 18px;
+    background: color-mix(in srgb, var(--fondo) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
+    scrollbar-width: none;
+  }
+  nav.chips::-webkit-scrollbar { display: none; }
+  nav.chips a {
+    flex: 0 0 auto;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    font-size: 13.5px; font-weight: 600; color: var(--tinta-suave);
+    transition: all .15s;
+  }
+  nav.chips a.activo, nav.chips a:hover {
+    background: var(--acento); border-color: var(--acento); color: #fff;
+  }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 22px 18px 40px; }
+
+  section { scroll-margin-top: 64px; margin-bottom: 38px; }
+  h2 {
+    font-size: 21px; font-weight: 800; letter-spacing: -.3px;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ""; width: 5px; height: 22px; border-radius: 3px;
+    background: var(--acento); flex: 0 0 auto;
+  }
+
+  .editorial {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 26px;
+    font-size: 16.5px; line-height: 1.55;
+  }
+
+  .destacados ol { list-style: none; counter-reset: destacado; }
+  .destacados li { counter-increment: destacado; }
+  .destacados a {
+    display: grid; grid-template-columns: 44px 1fr; gap: 12px;
+    align-items: baseline;
+    padding: 13px 6px; border-bottom: 1px solid var(--borde);
+  }
+  .destacados li:last-child a { border-bottom: none; }
+  .destacados a::before {
+    content: counter(destacado);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--acento); text-align: center; line-height: 1;
+  }
+  .destacados .titular { font-size: 17px; font-weight: 700; line-height: 1.3; display: block; }
+  .destacados .meta { margin-top: 4px; }
+
+  .tarjetas { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px)  { .tarjetas { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px)  { .tarjetas { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--sombra);
+    transition: transform .15s;
+  }
+  @media (hover: hover) { .tarjeta:hover { transform: translateY(-2px); } }
+  .tarjeta img {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+    background: var(--borde);
+  }
+  .tarjeta .cuerpo { padding: 13px 15px 15px; }
+  .tarjeta h3 { font-size: 16px; font-weight: 600; line-height: 1.32; }
+  .tarjeta p { margin-top: 6px; font-size: 14px; font-weight: 300; color: var(--tinta-suave); }
+  .resumen-ia {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--acento-suave); font-size: 13.5px;
+  }
+  .meta {
+    margin-top: 9px; font-size: 12.5px; color: var(--tinta-suave);
+    display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center;
+  }
+  .meta b { color: var(--acento-texto); font-weight: 600; }
+  .cobertura {
+    background: var(--acento-suave); color: var(--acento-texto);
+    border-radius: 999px; padding: 1.5px 8px; font-weight: 600; font-size: 11.5px;
+  }
+  .vacio { color: var(--tinta-suave); font-size: 14.5px; padding: 4px 2px; }
+
+  footer {
+    border-top: 1px solid var(--borde);
+    padding: 22px 18px 46px; text-align: center;
+    color: var(--tinta-suave); font-size: 13px; line-height: 1.7;
+  }
+  footer a { color: var(--acento-texto); font-weight: 600; }
+  .fallidas { font-size: 12px; max-width: 640px; margin: 8px auto 0; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="marca">El Panorama<span>.</span></div>
+  <div class="fecha-dia">Lunes 30 de noviembre de 2026</div>
+  
+  <div class="aviso-historico">
+    Panorama del 30/11/2026 · <a href="../index.html">volver a hoy</a>
+  </div>
+  
+</header>
+
+<nav class="chips" id="chips">
+  <a href="#destacados" class="activo">Destacados</a>
+  
+  <a href="#marketing">Marketing y publicidad</a>
+  
+  <a href="#ia-tecnologia">IA y tecnología</a>
+  
+  <a href="#cine-series">Cine y series</a>
+  
+  <a href="#musica">Música</a>
+  
+  <a href="#futbol">Fútbol</a>
+  
+  <a href="#uruguay">Uruguay</a>
+  
+  <a href="#finanzas">Finanzas e inversión</a>
+  
+  <a href="#ciencia">Ciencia</a>
+  
+</nav>
+
+<main>
+
+
+
+<section id="destacados" class="destacados">
+  <h2>Destacados del día</h2>
+  <ol>
+    
+    <li>
+      <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOSk5iaHo2bGhncVVXZEhfWXBFTF9ucGpaZVBNODR0b0s0SXdSclNSamlOOThIWTlQQXBaS1Y2SHlGRDVIc25PZE5Rb1RjTm1TaGJyUHRhS3VqTXYtdlY1ZG9YclIzWUxqY1J0Q1pNQTRwSktNOXpLcjV4ZnBDTDhnVVdYbENEQjRWRElha3psaUVMWkIxbUF1RkVVVW5sSVduWUU3Ni1RNEhoYkp1ZWNLaEw3UTHSAboBQVVfeXFMT2xrbm1teHpaN0xZWmswdUxXWHRxc2tJdHA3Mm9uTFdxR2lKQkQwSVJHS1NseFRrcHhUeWp4SGVLX2c3cVJLV0R2TTVWUnhkb2xsWllmaXpzb05FTE5UMDdvaXVWc21ZNlR4b3FDeHk1QjhHZzNqazZGYWx1T0ZCV0E2WkhDb3VpbkdrN1IyLUpHMkw2cE02bW9yOG1LdUJVUXl3NTNaeFhkdFNYMGZJU2ZwZE1TQnFtR1RR?oc=5" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Rising tech stocks help Wall Street trim its big November loss</span>
+          <span class="meta"><b>WATE 6 On Your Side</b> · 17:22 · Finanzas e inversión
+            <span class="cobertura">5 medios</span>
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxOOUZtUENpci01U1R6cF9lTllfaDJ0bHdRZ2VNU0NETWlycUtER1JlcGRJc2RNUnpHaUNzNjNRMlptWWZGX210TXBWT2kwSUd6QzAtWWZpc3JqQ3dtb0wyX2VMOHhtRVRNc0xuSm5oY1lzVjJHcms4OTVoSlQ2c3JJRXdxQ3NNRlpnNDR2N08zcDVnbDc1ekk4LWJwZFItemFvLWlwTUtjXzlVX1FmWHBuLWplZ3JDT04wMEVldlVzcUNwbVJmWFJmcGtVWHVRamJLY1F4SXBVb0JRazhMcjU2cWlBOUxzODJndVpnYw?oc=5" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Anthropic postpones releasing new AI models amid safety and security concerns</span>
+          <span class="meta"><b>KHOU</b> · 16:54 · IA y tecnología
+            <span class="cobertura">5 medios</span>
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNMHkxSkNEcDE2S1hDeUVYaUE2T0M0ZzRNSGRNWF96R2NZSUc1blRkZ01EVGIyMlNERGZSLS0xR0w1OFBUSGd4cmZLYTN2VE8xU1FBNHVPaU1uczFtVjRVUWt1VDFIUGE2YlVuc0RXMU9lS2xlT0NqNXdtajBoQ1NNcFBoeWJJZm5nVXVJZm9XNUFrMi1wa2JTT2NhQnlQVGVrQ3F1RnVwT3RNY3NkeTVEYzllVk1fVVdmZGhCWEtOVVU2R2FlbVFVTm5qSkhka0k?oc=5" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Anthropic is pausing the release of advanced AI models to improve safety</span>
+          <span class="meta"><b>KOAA News 5</b> · 17:42 · IA y tecnología
+            <span class="cobertura">4 medios</span>
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZzJhZ3ltbXhyNng2X3NFbDhqRkJwdHB3U21MeXA2d2hCXzgyVHlzeFduSVExYzd3SGFxZm44bG5mQVJHYVdRcG9sUS1nNUdpODRsUUNXTmlrSHpRcVZFT1RPNWRLTW5qTGxhQ1lvQzVBUUcwVWh5dk5zTmV2bnE3VlBsOERaNXZMZzk5ODJDMUR2cFNMM1lpSUZpNGl0MWpQWml2d19jaVBzbWlqRmduSUtJZERNZDN4OGNUcHNLSFNlZw?oc=5" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Hay cuatro campeones de Copa Libertadores con chances de descender en el Brasileirao</span>
+          <span class="meta"><b>Página|12</b> · 18:43 · Fútbol
+            <span class="cobertura">3 medios</span>
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOUE9RaDZYZk5oVGVDY0drbVVDTXJseTQtX3RjdmF4SjNLOGZPZjR5elBYVktMajFBTC1adGtoZzdyaE5yTHBWQzFtRHV2d1d5cXZIZDNuOVNsZmZwelZtUmxaVEFBN2Z1WVpSTlp0MU14S0l0Z3c1NXpuZzBfbnFieUJSYTNVeXVhQkZTQmJNNA?oc=5" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Día del Influencer: ¿por qué se celebra cada 30 de noviembre?</span>
+          <span class="meta"><b>tribunanoticias.mx</b> · 17:51 · Marketing y publicidad
+            <span class="cobertura">3 medios</span>
+          </span>
+        </span>
+      </a>
+    </li>
+    
+  </ol>
+</section>
+
+
+<section id="marketing">
+  <h2>Marketing y publicidad</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOUE9RaDZYZk5oVGVDY0drbVVDTXJseTQtX3RjdmF4SjNLOGZPZjR5elBYVktMajFBTC1adGtoZzdyaE5yTHBWQzFtRHV2d1d5cXZIZDNuOVNsZmZwelZtUmxaVEFBN2Z1WVpSTlp0MU14S0l0Z3c1NXpuZzBfbnFieUJSYTNVeXVhQkZTQmJNNA?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Día del Influencer: ¿por qué se celebra cada 30 de noviembre?</h3>
+          
+          
+          <div class="meta"><b>tribunanoticias.mx</b> · 17:51
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZjZWZUM5VU5ySTBDYW8tNHhLZ2lsSUZZZE9aS0lmbG0wNVpXMHlkaVF4U09zYUluNWE2R2ZLVHlyMWdnWGRWQXhReEt4VUFWUHgteldORHZjck16dlhzM3NBeTgyRngxcGJQOHpIT05qTlJtQ082QThCclFaUHZHeGNCaXJfS2VyZDhhbkJpN2dOWHNLdjA4NEVIZkhDc3FlaG9GM0xGTVdfTlZXTTRNcTZxNmlRemZw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Falleció Pedro Marcet, referente de la publicidad iberoamericana y figura histórica del FIAP</h3>
+          
+          
+          <div class="meta"><b>Insider Latam</b> · 12:41
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOVl9HR19Ea0dqdDRib1RyWm5NTUQxbzFpNGZnb1hiSWdJVlZTWkF1ZzdNaFpTcFNOZm9INFhxOERhLUpfUUR5TElzSXo3Z3VEMWJmY2NiWmpLeEd5Y3lNNFhNN19fbkhlNmFxR2xiTWJSbm5UQ3V6blNISnhUMXBfaW1MSGpUWk5BUm8wUk9pVkdzTkZOLUpFbUdFWWRhUQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>La actividad en la industria manufacturera china retrocede por segundo mes consecutivo</h3>
+          
+          
+          <div class="meta"><b>Yahoo</b> · 01:21
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.adweek.com/convergent-tv/nielsen-closes-doubleverify-deal-adding-digital-measurement-to-its-tv-centric-mix/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Nielsen Closes DoubleVerify Deal, Adding Digital Measurement to Its TV-Centric Mix</h3>
+          <p>The private-equity deal was financed in part with a $1.4 billion bond offering.</p>
+          
+          <div class="meta"><b>Adweek</b> · 13:52
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.adweek.com/tvnewser/monday-nov-23-daily-cable-news-ratings/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Monday, Nov. 23 Daily Cable News Ratings: CNN Takes Primetime Demo</h3>
+          <p>Fox News remained the No. 1 network in total viewers.</p>
+          
+          <div class="meta"><b>Adweek</b> · 13:26
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.marketingdirecto.com/creacion/campanas-de-marketing/claudieta-vicky-bendito-ilunion-tal-cual-humor-valgardi" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Claudieta y Vicky Bendito ponen patas arriba ILUNION Tal Cual con talento, humor y cero filtros</h3>
+          <p>El tercer episodio reúne a dos comunicadoras que han creado comunidad por caminos muy diferentes y reta a Valgardi a seguir el ritmo de dos auténticos terremotos. La entrada Claudieta y Vicky Bendito ponen patas arriba…</p>
+          
+          <div class="meta"><b>Marketing Directo</b> · 12:40
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.marketingdive.com/news/why-chime-took-its-marketing-in-house-and-what-it-has-learned-so-far/874935/" target="_blank" rel="noopener">
+        <img src="https://imgproxy.divecdn.com/tp64p4fbMIyp_OIeGwAkY0tAiFXaKkqIoDSLBpMpic8/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9DaGltZV9UVkNfc3RpbGxfbm9fbG9nby53ZWJw.webp" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Why Chime took its marketing in-house — and what it has learned so far</h3>
+          <p>Chief Growth and Marketing Officer Vineet Mehra shares early results from the fintech company’s in-housing push, plus broader forecasts for the industry.</p>
+          
+          <div class="meta"><b>Marketing Dive</b> · 12:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOVHpPa3JRQnlyRXdycWcxMUFjQ2tNVFBCa2Q4c3Nha0FVWXV1Uzh2blZZMGZScUoya2loc1F0Y3pYeVVobmgzYS03cVpEUko3U3ZwOTUzZ3NZcjkxRTkwVFdiWklTSklUTkswTk8xWXIzYVFBSUpoVmduNUlOZWp1UVBhZ0VGN014dC1oak1LMGlZV3NjOUZoUFBsNnR2Vy1tV1E?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Around the World: Grand Theft Auto VI’s massive media plan</h3>
+          
+          
+          <div class="meta"><b>stoppress.co.nz</b> · 19:19
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTVVUZDlvVm5fZTY4QmJPVFpVbzg4TVF5Rld1NldRdW02UVVVMmhDUzlPTzhiSXVqbmlmOW9NODFiVy1GY1NCbWthQVJFaXlZRXJiSjg3TDYyWmdseVpMWWE0SDd1Q3BOV2doUmthQmtSUWxVN0FiV1FfQVoyVkFYaEtJYllmbmNxaFlhb0h6a2s2UzFIQWhRUlh6TWRFbTVRMXJPdGs1QzNZektzNnYzN1REeWR1QlphRmRtbGdnZGFuSHJlZ2NDamdjOHE3ai1ydjktNTA3Z1JzTTl4UUZsMzh0LVRWN0FrUzVjRmZFNA?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Ari Telch explota por las versiones sobre Jacobo Grinberg y lanza advertencia a Gustavo Adolfo Infante</h3>
+          
+          
+          <div class="meta"><b>Debate</b> · 19:09
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="ia-tecnologia">
+  <h2>IA y tecnología</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxOOUZtUENpci01U1R6cF9lTllfaDJ0bHdRZ2VNU0NETWlycUtER1JlcGRJc2RNUnpHaUNzNjNRMlptWWZGX210TXBWT2kwSUd6QzAtWWZpc3JqQ3dtb0wyX2VMOHhtRVRNc0xuSm5oY1lzVjJHcms4OTVoSlQ2c3JJRXdxQ3NNRlpnNDR2N08zcDVnbDc1ekk4LWJwZFItemFvLWlwTUtjXzlVX1FmWHBuLWplZ3JDT04wMEVldlVzcUNwbVJmWFJmcGtVWHVRamJLY1F4SXBVb0JRazhMcjU2cWlBOUxzODJndVpnYw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Anthropic postpones releasing new AI models amid safety and security concerns</h3>
+          
+          
+          <div class="meta"><b>KHOU</b> · 16:54
+            <span class="cobertura">5 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNMHkxSkNEcDE2S1hDeUVYaUE2T0M0ZzRNSGRNWF96R2NZSUc1blRkZ01EVGIyMlNERGZSLS0xR0w1OFBUSGd4cmZLYTN2VE8xU1FBNHVPaU1uczFtVjRVUWt1VDFIUGE2YlVuc0RXMU9lS2xlT0NqNXdtajBoQ1NNcFBoeWJJZm5nVXVJZm9XNUFrMi1wa2JTT2NhQnlQVGVrQ3F1RnVwT3RNY3NkeTVEYzllVk1fVVdmZGhCWEtOVVU2R2FlbVFVTm5qSkhka0k?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Anthropic is pausing the release of advanced AI models to improve safety</h3>
+          
+          
+          <div class="meta"><b>KOAA News 5</b> · 17:42
+            <span class="cobertura">4 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMihgJBVV95cUxOdHFLOFFUdEJVUkNpc2hvLVZvczhKZHhMVDhsd2g4MkRZWUxxNEhjQkVlTGRPVkw5Tlc5eWx0UHdqRnJZOC1EU0FYWnFZaFVMSWhwbGtUWEpfdHAzYXRTMnBEdmRXV3c5bkdmT2toeHRzWTdZa29xNVRGMUxyaktWVzVINzZlVmo1MlFCZmxnYXZqUHZERlZXNGJ5WnN1VG1BT0hTX05TWjdSZ0F6WEZlR2J5NDFMQlg4dk5XRF83eEtxdzBjLXAtM3dCMmVqenZNVHNDVlRvSmUtM3dtcEJlSDgtcUJFZEVRVWhuSG9nQXBwNFlFT3d0RnhINWtDY21aRmpLV0x3?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Anthropic delays the training of its latest AI model over safety concerns</h3>
+          
+          
+          <div class="meta"><b>Bozeman Daily Chronicle</b> · 19:00
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNalBxenZaRl9BdElZckJLUUV4dHBHM3cxa2Flc1hKclhIU2JzblNQWEEwTm93M3BYcTdsU2VDUXp4RjNObkZsWF9ycUpFZTNMYlV6NHNkV0Z4QzljeW9EdDZFcm5nSFdEYktRX2czOWJWSWYzNFBsZHZwR3JlRnJBWEhZdlowR1Qxemg5X05iTTF2VkN1T2poM3d1OWxSRnJtS0RRcENZVmZOT05QYmZjRkRfenMyVW8tX1dv?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Anthropic has found a theoretical way to crack advanced encryption</h3>
+          
+          
+          <div class="meta"><b>WJSU</b> · 17:19
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOalVoQmNaN0k0MkI5MTdHY0tESWp5NWIzQVZzc2lLUTJXd0RPMF9SRjFsM1BkNXVkRVhlZnRVVGhINEZCUWpadWVvVzRCMGdmdkFBMU8yUHAzSEdTZTJ0MUZLa3NRV0FiekJkTUhqbERGTFg5WE5HYk9CUm9uVG1VUnM2YmgxdlZxUW1qMEw4THFmOGQyVjJPbHo2WDBSc0FOc1A1N1FIeXdIQm81VlJN?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>OpenAI: AI should ensure that people remain in control of the future</h3>
+          
+          
+          <div class="meta"><b>CNBC</b> · 16:23
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNczFROUpZU2dnMWJpRG1ybUJmN1ZlNnhTdjVVdEVnZVFMWEZjSTJjUHpISHdNc0JGSWo5MGdCN1NFNXBmVWEzYTc0OVhWVjlPck5rOGR0cnA1R2phVTJQTWctWnRyTHhKWW9MWGdXYXAwQy10ajlMYXYwcWR1MUVJMnYwRm1QUW9ES011U0hMdTBiQjJ4SjVhcWtGVTdtcXJwdFREYWpR0gGrAUFVX3lxTFAyYjU2REJaLTR3eFRHQzZiX2w2Nkg5bmN4M1A2SEdwbk1LbmV6WW5lOG9sWGFmYTdaVXdZLVJHOE5CUGwxeC10WE82cF9pZ2U3ZVRBcC10VWQzbld1QjM2R3lRMWsxOEhuNF9EYXFGVjdqSkNuMkJvYlpvam9YYUh1Z2Vhcl9KX1ZnRERvWEtDUnFJV0tjamtwOHlXRC1PVHZwazVRakFBSml5dw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>TikTok lanza herramientas para detectar videos o...</h3>
+          
+          
+          <div class="meta"><b>Panamericana TV</b> · 15:15
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.xataka.com/movilidad/china-gac-ha-presentado-bateria-capaz-sobrevivir-a-explosion-granada-mano-hay-video" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/098386/gac--1/1024_2000.png" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>La china GAC ha presentado una batería capaz de sobrevivir a la explosión de una granada de mano. Hay vídeo</h3>
+          <p>Hay pruebas de seguridad de los coches eléctricos que estamos acostumbrados a ver y otras que difícilmente imaginaríamos fuera de un campo de ensayos. Los fabricantes someten sus baterías a golpes, temperaturas extremas…</p>
+          
+          <div class="meta"><b>Xataka</b> · 19:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas" target="_blank" rel="noopener">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268838_BF_CM_CYBER_MONDAY_Headers_CVirginia.jpg?quality=90&amp;#038;strip=all&amp;#038;crop=0,0,100,100" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>The best Cyber Monday deals we’ve found so far</h3>
+          <p>Cyber Monday is here, capping off the weekend full of holiday deals and discounts with one final round of offers. Only a few of the best deals expired over the course of the last few days, though in most cases, it’s…</p>
+          
+          <div class="meta"><b>The Verge</b> · 18:58
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.theverge.com/gadgets/1046974/ugreen-usb-c-cable-with-screen-240w-cyber-monday-2026-deal-sale" target="_blank" rel="noopener">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/nexodecable.png?quality=90&amp;#038;strip=all&amp;#038;crop=0,0,100,100" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Ugreen’s 240W USB-C cable with a built-in screen is a Cyber Monday bargain at $16</h3>
+          <p>If you search for “USB-C cables with display” on Amazon, you’ll get countless results of varying quality. The thing is, these cables rule, and everyone should have at least one to make sure they’re getting the…</p>
+          
+          <div class="meta"><b>The Verge</b> · 18:30
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="cine-series">
+  <h2>Cine y series</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9NZ3ZndzNFdHhwZmVTYWxQVTRnV2Q2VVVBWm9taFMxdmMyRnlZVnpuYURTM1poMnNSOHItX2p4aEpYR1o3VjM4UGtIRWRMSk5DanlaSDcwellFRFl4c0d2N0d4YkVydTNvbEVpaWp0NFVzU1ZtVC0taEZhcmFtVFE?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Estrenos de la semana en Netflix, Prime Video, Disney+ y HBO Max: del 30 de noviembre al 6 de diciembre</h3>
+          
+          
+          <div class="meta"><b>Cinemascomics.com</b> · 12:10
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.espinof.com/trailers/star-wars-starfighter-demuestra-que-hay-vida-alla-skywalker-trailer-espectacular" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/2679b2/espinof-star-wars-ranking-saga-todas-las-peliculas-ordenadas-peor-mejor/375_142.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>&#39;Star Wars&#39;: Starfighter&#39; demuestra que hay vida más allá de los Skywalker con un tráiler espectacular</h3>
+          <p>He de confesar que, pese a no haber conectado demasiado con la obra de Shawn Levy, el tráiler de &#39;Starfighter&#39; , que podéis ver sobre estas líneas me ha hecho pensar en los muchísimo que echaba de menos una aventura…</p>
+          
+          <div class="meta"><b>Espinof</b> · 19:21
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://variety.com/2026/film/people-news/thomas-noguchi-dead-coroner-to-stars-1236961286/" target="_blank" rel="noopener">
+        <img src="https://variety.com/wp-content/uploads/2026/06/NoguchiLead.png" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Thomas Noguchi, ‘Coroner to the Stars’ Including Marilyn Monroe and Sharon Tate, Dies at 99</h3>
+          <p>Thomas Noguchi, the longtime chief medical examiner who determined the causes of death for stars including Marilyn Monroe, Natalie Wood and Sharon Tate, died on Sunday. He was 99. Noguchi died in his home in Los…</p>
+          
+          <div class="meta"><b>Variety</b> · 19:20
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://variety.com/2026/tv/news/bad-monkey-renewed-season-3-apple-tv-season-2-premiere-1236961225/" target="_blank" rel="noopener">
+        <img src="https://variety.com/wp-content/uploads/2026/11/Bad_Monkey_Photo_020201.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>‘Bad Monkey’ Renewed for Season 3 at Apple TV Ahead of Season 2 Premiere</h3>
+          <p>“Bad Monkey” has scored an early Season 3 renewal at Apple TV, Variety has learned. The renewal news comes just two days before Season 2 of the comedy series is set to debut. Episodes will air weekly on Wednesdays on…</p>
+          
+          <div class="meta"><b>Variety</b> · 19:15
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.indiewire.com/news/general-news/how-to-watch-stream-2026-gotham-film-awards-1235231592/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>How to Watch the 2026 Gotham Film Awards</h3>
+          <p>The awards race is officially underway. Here&#39;s how to make sure you don&#39;t miss the first major ceremony of the season.</p>
+          
+          <div class="meta"><b>IndieWire</b> · 19:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.espinof.com/criticas/nueva-pelicula-madoka-magica-deberia-haber-sido-temporada-anime-walpurgisnacht-rising-impactante-espectaculo-que-se-queda-corto" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/bb779a/walpursgisnacht-rising/1024_2000.jpeg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>La nueva película de &#39;Madoka Mágica&#39; debería haber sido una temporada de anime. &#39;Walpurgisnacht: Rising&#39; es un impactante espectáculo que se queda corto</h3>
+          <p>Tras dejarse caer por el Festival de Sitges, el pasado 27 de noviembre llegó a las salas de cine de España &#39; Madoka Magica Walpurgisnacht: Rising&#39;. Promete ser el último capítulo de la saga, que se estrena 13 añazos…</p>
+          
+          <div class="meta"><b>Espinof</b> · 18:32
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.indiewire.com/features/interviews/tatiana-maslany-working-with-john-turturro-1235231622/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>John Turturro Taught Tatiana Maslany That Great Artists Always Act Like Beginners</h3>
+          <p>IndieWire Honors: Maslany has worked with our Vanguard Award recipient on two films and a play in recent years. She tells IndieWire why his process and enthusiasm remain infectious.</p>
+          
+          <div class="meta"><b>IndieWire</b> · 17:30
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUjJnZHVRS0dKQ29ZRkh0SUczSFRKdUJldGdZa2tCY2FtUV85YUpGcWpPMGtPWURUU0FJN1lxdThNTUNXMV95UEtJV1JvdlJ3My14X0lReHUzVERKNmlULXhONVR2enBzZ3F2S0NJbU1kajZkUGJzTk45aXpNZ3h1Q0pkWlU1THJmUXh4Y0U5WmZDY056UGdkRHppU05UeVV3clN1TkYycjU0T280MUlWcEszZFNJMVZRWnozQnQ5Mm9lVnM?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Percy Jackson sigue dejando marca: la tercera temporada escala a la alto</h3>
+          
+          
+          <div class="meta"><b>QueVer</b> · 18:39
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxON2RTQkU0ektCSWV4b3VFZ1gxcUhwSVRsREVjeE9mM2hrbHFPbWllUXljZGtIakhYREItNzlmdmxUVlpKb0dJbXhkNld4VW96ek9XbW9RMzZtTm1yc294Sy14VEVzMDRKTlFiWkJkMXd3V0wyQ2Z5bjhZLVhQTkViUjJOSjRDOEJvcVljemdxZDVxcTNib2JjajFkY2lNRnExVkRnNG1weExNaFF5alVhbDhBbXJuV3d0QW5rTTYyM05jZ3B3bXRXeTI1NlRCTUJTdnJWSGdUQ1MwNzZC0gHcAUFVX3lxTE43ZFNCRTR6S0JJZXhvdUVnWDFxSHBJVGxERWN4T2YzaGtscU9taWVReWNka0hqSFhEQi03OWZ2bFRWWkpvR0lteGQ2V3hVb3p6T1dtb1EzNm1ObXJzb3hLLXhURXMwNEpOUWJaQmQxd3dXTDJDZnluOFktWFBORWJSMk5KNEM4Qm9xWWN6Z3FkNXFxM2JvYmNqMWRjaU1GcTFWRGc0bXB4TE1oUXlqVWFsOEFtcm5Xd3RBbmtNNjIzTmNncHdtdFd5MjU2VEJNQlN2clZIZ1RDUzA3NkI?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Netflix apuesta por Hollywood y crea una nueva productora con dos fichajes de Warner Bros</h3>
+          
+          
+          <div class="meta"><b>Portafolio.co</b> · 18:10
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="musica">
+  <h2>Música</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc3RmNTZGTkxERlJKeXBhMTFFOGRNUUlRVzhGR2l2VFlYOXNSZDNzWElJc3hMZTBmd1RMa29LYlZKWTZ0bXE2Y2duUzItV0ZwbDNiV1ZfOS01R1hwZ2ZBY0pTcVRFQm9yVmdMN3EzdUlxNnhaOFNLOGpMdHlkQzJwcnBFUm1YNTlEWTlOaWwtMVdDb1FUOUxhN2c3a3pWM0RFSExoeWhIRWhxZw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Conciertos en CDMX diciembre 2026: fechas, artistas y sedes</h3>
+          
+          
+          <div class="meta"><b>sdpnoticias</b> · 18:20
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxNZDJJbzUtc2h4ZkdPcVdna0Q4bXBrTU1oV0hTa1NtOXd5bmtZWVVHNVNUS01NMHZ5TjVNdVhadmpFUjJ4R0VaWk1wUlhkSEQweWZLS3pNdHJab005N09CeWFqZ2EzNkxoZ2djXzAzTl9YU0VrcDlxUUtCVUx3c2pSSUI5R0t3WktUSmZHVmtuVGFUelBlTTJiS21OTnEyM2NxNkg3WWk5NDNtamtkblN0UHhQb0tBaTlBOFBzc19WdzIwTHY4c0dzb3pqcEI0SEEzRENaZmVRX2RBekF2QVBrajZwSjUydDVyX1o2M0hVQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Fuerza Regida llega a Chile con dos conciertos: revisa las fechas y cuándo comienza la venta</h3>
+          
+          
+          <div class="meta"><b>Radio Agricultura</b> · 16:53
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPNHBUMW5jS1JucGl0RU5DeWFYYUk1RjNPTUtLQi1xYXV2YVlscTlubjFHYzZ5WWM4NWRGRFE3TkFxYnY5dlMtUjRvaFJWblJMSE9sTjBoLVlfcEItTmNhNWEyWFNzMkFLZDlhZFdQZ0k0T18tVW82WVkyTk9QVTMzemplV292SkhTSElQY216VDVoYnB4R1hVRHNVQlZCenFNMy1CMW1pWHZrc1c4cHYyOWVEMzJrQ2diLXFRM3RZcHR0WkVaRFk4RzBLMFBHTjQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Charly García tendrá una reedición especial de La Máquina de Hacer Pájaros a 50 años de su lanzamiento</h3>
+          
+          
+          <div class="meta"><b>2262</b> · 13:29
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOUJwQjlPVWV4QnFWNW1UYUdiZ0o1VjcxU0JWSFM0eWlCaFZCM3VfYWVYM0pJM0VQT2ljY1Fmd2FhR1ZYUVg1cnQyM2JOaW9SY1BoU0QwbFM4Q3NZcTh6bTlhZm8tQ184NmdNM0wzU0Q0Q0VUbGlsRWFzNFczaFRNUzlnVHE0allmWTF4S2hJaW9NaVExWkQzOGNZMUlnUHR3X2YzMTVhS3F5cERhNmRLOTJPMXRiR2dI?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>The Smashing Pumpkins anuncian su gira europea 2027</h3>
+          
+          
+          <div class="meta"><b>KarloBag.eu</b> · 11:11
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.billboard.com/lists/grammy-nominees-2027-compilation-soundtrack-visual-media/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Ariana Grande Ties Her Grammy Personal Best as 2027 Nominees for Best Compilation Soundtrack for Visual Media Are Named</h3>
+          <p>Cynthia Erivo, Stephen Schwartz, film director David Frankel and more were identified as nominees in this category.</p>
+          
+          <div class="meta"><b>Billboard</b> · 19:27
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.billboard.com/culture/product-recommendations/disney-plus-hulu-bundle-2026-cyber-monday-streaming-deals-1236391228/" target="_blank" rel="noopener">
+        <img src="https://www.billboard.com/wp-content/uploads/2026/10/disney-plus-hulu-duo-bundle-logo-EMBED-2024.jpeg?w=570&amp;#038;h=428&amp;#038;crop=1" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Cyber Monday 2026: Disney+ &amp; Hulu Bundle Is More Than 60% Off for 1 Year of Service</h3>
+          <p>New and eligible subscribers get one year of Disney+ and Hulu for just $4.99 per month (was $12.99 per month) for a limited time.</p>
+          
+          <div class="meta"><b>Billboard</b> · 19:10
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://pitchfork.com/story/molly-santana-chuquimamani-condori-and-more-this-weeks-pitchfork-selects-playlist/" target="_blank" rel="noopener">
+        <img src="https://media.pitchfork.com/photos/6b0dd58c995a866746b5995f/master/pass/P4K26-1130_Selects_2x1.gif" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Molly Santana, Chuquimamani-Condori, and More: This Week’s Pitchfork Selects Playlist</h3>
+          <p>Our weekly playlist highlights songs that our writers, editors, and contributors are listening to on repeat</p>
+          
+          <div class="meta"><b>Pitchfork</b> · 17:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://pitchfork.com/story/chuquimamani-condori-shares-new-song-sartayana-salay/" target="_blank" rel="noopener">
+        <img src="https://media.pitchfork.com/photos/6b0dadae51c3bfb8d3057464/master/pass/GettyImages-2284532777%20(1).jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Chuquimamani-Condori Shares New Song “Sartayaña Salay”</h3>
+          <p>A fresh offering from the Los Thuthanaka and DJ E mastermind</p>
+          
+          <div class="meta"><b>Pitchfork</b> · 14:10
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQYmFBYkFRdk5QY1dmVUhXQzZDME4tanRySWFzS3JZOFkwU1h5dU9xejNVSnIyVW9LVnE5SFhJWEpObXlXUWdLMjBhVlowMnFTSUZveTd3NTNyM3hodXRJTmpNbi1keFhhTGQzM2tpa0RVcC13TDNBMzFORm5PeWJqZndMU21iaE1PTUtUUFQtWHJ2dWs?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>ED MAVERICK estrena ‘Sin Agua Es Ruta Yerma’ su nuevo álbum doble</h3>
+          
+          
+          <div class="meta"><b>Blog Joinnus</b> · 19:23
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="futbol">
+  <h2>Fútbol</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZzJhZ3ltbXhyNng2X3NFbDhqRkJwdHB3U21MeXA2d2hCXzgyVHlzeFduSVExYzd3SGFxZm44bG5mQVJHYVdRcG9sUS1nNUdpODRsUUNXTmlrSHpRcVZFT1RPNWRLTW5qTGxhQ1lvQzVBUUcwVWh5dk5zTmV2bnE3VlBsOERaNXZMZzk5ODJDMUR2cFNMM1lpSUZpNGl0MWpQWml2d19jaVBzbWlqRmduSUtJZERNZDN4OGNUcHNLSFNlZw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Hay cuatro campeones de Copa Libertadores con chances de descender en el Brasileirao</h3>
+          
+          
+          <div class="meta"><b>Página|12</b> · 18:43
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQZm5UeERpUmJmUnFoSlhSakd2Ym1mU1MxRTFuVG4xSkpfeUZJQVBUd0VEazZOTjZrVXFiVFhzVkl2ZTh3Z28xeWNlb2VrVjc4LXR2RXRyRkxhdzBROEM3UGxHSGJ4RVVHMExqdzF6b05qOGFCcm84V2RjQVFoM1VMbGl2ZTN0bmpvb2ExUE5jbE9FQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Uruguay venció a Puerto Rico y clasificó al Mundial de básquetbol tras 41 años</h3>
+          
+          
+          <div class="meta"><b>LaRed21</b> · 09:11
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNYjNpeVVRcHRtMTR2QmlGbVBjbXUzNDlVbjFtd3BXbTNQMk5HcEZBSWM4SHBSTTFVd2R6cExqME1CM2ktTW05bE1kc0IybE1BTU12Z184dGNmVDF5X3I3eU5fNUVIbEozRFdfSTJzNTdzT0RRSU1rcUZ5T2tsWlJBei1TN2swVUhBeFJXR3FCRGl3d1N3UVpNblZfdUFSeVo2Zl9qVDRfMG1XaTVVSUg4UXpBaTB6bFQ4UXZHTEh6anFIX2pJUnRFQV9YWHJiZHdTSGFIeWJ5MHgxU3N5MEEtM2pJb2JlaENlRUdKN9IB8gFBVV95cUxQTDhiM1hXLXktMWQ5VlRyMXRRNXdDbDl5eF9JSDc0TFdaQ1NXZ3lFeVU4NF9xanh4N1A4ZFVBZnRVd3lOdzdhTjUyUHZqZld3N0ttekE3U1JCNFh5YW9tTWpnZHN6R1ZUUWNrSlVHWXZhU0NncVdMSGtCWTlCY2ZsODgtS1NTdXA3SWR0R2xWbkpkYzVKcDlJQkVNRURBZng4dmFVMTBFek56ZWF5d1k5cEFfNGFBOXM5dDd4eno2Yk5nZXJsYjVKbkR1M18tVmZCY0FlYXdWLTllMTU0N1NCTWw4MmR0NE9ZVTRvVE1GVERuZw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Orgullo verdolaga: Felipe Marín, de Atlético Nacional, lidera ranking mundial de mediocampistas Sub-20</h3>
+          
+          
+          <div class="meta"><b>El Tiempo</b> · 19:04
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ2E3T2p4eldENUJQZVZ5cXJLcnhjejlMT2FJNzJVSC1tN0hTZUlKUllVQ253NDF3YUhxZnZlUGxTMGU5dnRsTEVLQ2RtV0FDQ21ZRjMySElOdTdQWF9BUmNWRndPaEZUVm95VnlGWTBFb3cxUVh2c1hZdXpDMnVjVWMxYUJwaTdhc1V6TGJTTHExWW9hSWJxTXRoSDhDNTA2MGJkZzB3M3NaNXZ3aDZ2eWx30gG3AUFVX3lxTE1kaWExV283YU9SSkhRRmxCY3BWd3JUMllVZHNUV2UtX2J2dmdmWTRQSlRNSzRHeHd5Y1JTSE9PZVNVNGhoOVRzTzJCNVJtVWtzUHdiUGdDeFF1SGlNc1JxZ19RNW5MYXBLbkFoUVVKdjFPTUllUGtOOWNXdlYwd1FKRndxclFBV25hWUNaQV9pTFdSUUk3aTlLSU8zbmw4MVo4anVRZGhGU0pjbnd1NGg0OFE4Tk9jTQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Así se jugarán las semifinales del reducido de la Primera Nacional</h3>
+          
+          
+          <div class="meta"><b>Cadena 3 Argentina</b> · 16:03
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGljd25oU0NZT0tWT0tIcE1qOHpNSnBQZnNNdS1IaHZlTjJfUjVKMGd2Uy1oQTFpQUdwS3VnU0tMQmtzXzhlRkZ3dlJzVWd0MXBnZjBzQlU1aTNmazBwRjZ5c1pjRXdKajlySWg4MmRMbHV5ZDQ1UGNKb2VhT3NsaVpzZmkwQ0hDSFVnVlZPbjVxX3hTQzhjOFRlb0VVUmMxbWRaOGVkQXVXc3hKVUhCQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>🤔 Quiz semanal: final de la Libertadores, cierre del Brasileirão y más</h3>
+          
+          
+          <div class="meta"><b>OneFootball</b> · 12:45
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWkhiY2tMcFA5Yy1WeUxUck01UEt5RlZTZm5HRkhFb3lMRklFLUViWE5IZkttQWhlWGlDQzVqZUIxbHRSTGVQSFVIVVc3cV9FbExJTWNXNVhkWTlaSzhTYXNqcjFYUVFkNEpsWU1kWG9GVjVyOFFBTlBOTjM1aG1NZGRRSktkYXEwRVV1aFBVNnFCOWFJV3UyZjlJdUxtdGl6Y0RyXzVxNlVWY0laRzBNcmlrLTlJZVotLThyR3g1bw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>¡Medellín se adueña del grupo A! Así quedó la tabla de posiciones</h3>
+          
+          
+          <div class="meta"><b>Win Sports</b> · ayer 23:28
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1aZlNaR05XbVh3Y2JmREVVVGRqU1lCcVRIMUU3VlIxQ2RDbGw2cHFCOHM5S2F3U2laemZVeDhiVTlTbUtSNUJMRGRIZ2JVM09hWE0wVi1JUWNYSHhJUHBqcVZuVWpndGs?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Fútbol: Equipo Palmeiras de Brasil conquista en Uruguay la Copa Libertadores 2026</h3>
+          
+          
+          <div class="meta"><b>CGTN</b> · ayer 22:44
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNS25BcVdUVHV0OV9kaXlKYUJnTmN6WWZMOTlvb0tWR3g0MVc2dHNQeDFoVmhnTHVSWFEtN0hoenJNaTR5WWMyYlNCZTVCVzlDd3ZhV2xHc29tVTNOVkZtUEg4V1dxbnlGVmpwd2pRTEJzWTNSSThBUk9TMlJoM201dVdNeXljbmVaX2ZUYUgtWHRNX0JsbDFMX0JYemNJeFNWWVFxbGVrMjVYeDJaVElJOEdDVi1iX3pBUGlQR0YydENBc19ndnJ2dw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Repechaje de Libertadores o fase de grupos de Sudamericana, ¿qué prefiere el plantel de Gimnasia?</h3>
+          
+          
+          <div class="meta"><b>Infocielo</b> · 19:14
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTRfV083RnU2TFROSVZjck5nQ2hLU2tOb0ZFcjlTckN1VjczN2FUZElWemNRU1JjS0M3ODhJcWxrcklsaG5Rc3laUUdpTjJJUW5LMjF6bXRUakZHNlRUTHBvOGNDdE9UY185VXBDQ3BFUGRZbjR3amtsVHNiU2hpTG80ZEFCTXNFVlpjZFFuU295aERJNXd4M09UakpSYUFTQU5wMHpHTy1ic1RKb3ZHbjRicEJtWFJaajFGdEJYb25HMGRqbWfSAcsBQVVfeXFMUHlFZXlzR3h1N0RibExzalliTFRlQlNOODNRS1FSSGdUUjRfRmRmR3RmMUgzVHBGemRyZ0RlTGV5bzcyWVRkaklHbjVtaEx2c1NKTkdNV0JfQVJVTloxOUlmR2dLdjVyMExUemZzNzBlN0lveHIzcjlaUzRoaWQ1MXNDQ1BWNmhCcVJQb2VZMWFDQ25hLXpQN2hwemNGVFlFSkhnWXp1VXVOendKalNKR1FRcUZ4V2tsZVNrWWxQLTNUMTgyS0pFb2Z6bk0?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Antel firmó acuerdo con Tenfield para la transmisión del fútbol uruguayo en su plataforma</h3>
+          
+          
+          <div class="meta"><b>Caras y Caretas</b> · 19:13
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="uruguay">
+  <h2>Uruguay</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.montevideo.com.uy/auc.aspx?983926" target="_blank" rel="noopener">
+        <img src="https://imagenes.montevideo.com.uy/imgnoticias/202611/_W620/981050.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>“Uruguay felicita a Feijóo”: Orsi se expresó tras victoria del PP en elecciones en España</h3>
+          <p>El mandatario reafirmó la voluntad de profundizar los lazos de amistad y cooperación con España. El mandatario reafirmó la voluntad de profundizar los lazos de amistad y cooperación con España.</p>
+          
+          <div class="meta"><b>Montevideo Portal</b> · 09:36
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://ladiaria.com.uy/deporte/articulo/2026/11/diego-aguirre-y-nahuel-herrera-hablaron-sobre-las-finales-ante-liverpool/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Diego Aguirre y Nahuel Herrera hablaron sobre las finales ante Liverpool</h3>
+          <p>El entrenador y el zaguero carbonero hablaron en Los Aromos antes del ida y vuelta que definirá la Liga AUF Uruguaya 2026. Peñarol apronta la semana decisiva del año. Este lunes, en Los Aromos, Diego Aguirre y Nahuel…</p>
+          
+          <div class="meta"><b>la diaria</b> · 19:24
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://ladiaria.com.uy/feminismos/articulo/2026/11/sayuri-herrera-roman-exfiscal-especializada-disminuimos-a-la-mitad-los-feminicidios-en-la-ciudad-de-mexico/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Sayuri Herrera Román, exfiscal especializada: “Disminuimos a la mitad los feminicidios en la Ciudad de México”</h3>
+          <p>Las Bravas | Con la abogada y psicóloga feminista que encabezó por primera vez la Fiscalía de Investigación del Delito de Feminicidio de Ciudad de México. Sayuri Herrera Román fue la primera titular de la Fiscalía de…</p>
+          
+          <div class="meta"><b>la diaria</b> · 18:21
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.montevideo.com.uy/auc.aspx?983963" target="_blank" rel="noopener">
+        <img src="https://imagenes.montevideo.com.uy/imgnoticias/202602/_W620/948325.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Calendario de pagos del BPS de diciembre 2026: desde cuándo se puede cobrar jubilaciones</h3>
+          <p>El cronograma va del 2 al 21 de diciembre según la modalidad de cobro en Montevideo e interior del país. El cronograma va del 2 al 21 de diciembre según la modalidad de cobro en Montevideo e interior del país.</p>
+          
+          <div class="meta"><b>Montevideo Portal</b> · 12:35
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPSVhZODNKRDlYMEpydVFhbVM3MHQtdUlLSmpHbWJBRFk1WjVIU1ZVdXNZRzB0SE1VU3ZmZGw4Qkl6WHJ4b3dCSW5vVi1XdlA2am9VaU9GR1VCM2pmU1JodERwTXdYQnp1b3NBbGtsOUJ5LWlMd0tub3Q1ZXA2ZHo4ZnBRMEUtOUdmcDA1anZMQ2lzaUFNWnlra3NDUWhSbEN4NnBkc0VwcmFJcGVwNTZqNGwzbE1zTnFTQlpyZUM2WVhfVml1YnBpQkF0SE1PWmxJcFVFcEhJbEhxN3cw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>El Partido Nacional busca 11 firmas para apelar la prohibición de taxis en Uber y Cabify</h3>
+          
+          
+          <div class="meta"><b>Debate Uruguay</b> · 18:34
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxPTjIyQVZFcWNvZEMtRFBmRVJaVnExWFdKdThvb21IeEItSjU2VDN2ZktCdXVMaEVKZXBqNDg0SnJQSmgzWGdTdlpCV1lYdkFNeFhJWmp5X3pqTk1WT09qalBmT1N6S2pfQXVyUEFoYjB4TWNJRVI0eGdFTWk3ZnpkZHJuQzRPR25LNzM5T1RIV3dOaUdoWGZEcTFUY19zMk5acnc5aklEY1FDTDdsZHR0cF9mQS1mUzNlbnVoVkdlSW1IYVVEdUpOZlp5M25ocWJQNXZ4ek45cFBqMUdaVDFobHNB?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Jugó un Mundial, fue campeón en el fútbol argentino y con 41 años anunció su retiro</h3>
+          
+          
+          <div class="meta"><b>TyC Sports</b> · 18:28
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxQNW5JVDlQSFk4WFFZSXBKQlJLbzFQdDZxM1YxQTdxYTl4X1JvdlAwNEprYUdsdU5hSXpBeHphd3pjWnM4X1UwY1hVQVRBbkE4a1EwOUt5SXBjakZvQ2RtTXpycXM1aXVJSzluNS1ZUlJhM2VUS0ltaS1IWUlnVUdZQzhQUC16WlU5Q1BfaF9CWEFvZE5tSlBVOEtXNUNVeHdEQXp6elhTSDhrMFVpQ3VONjVKVUNwVVZjZnFXSml0TThtNEJTY2x1NG5HTUVtdF9XSV9iTjIzRkI1aS1naFJoc3o4WjM2TndHd1VJWFV2T2xId3VMVzRlSm9jMlBnQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Embajada de Venezuela anuncia cambio para retirar pasaportes tramitados en Chile desde este 1 de diciembre: comunicado</h3>
+          
+          
+          <div class="meta"><b>2001 Online</b> · 17:47
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxQRy1aMVNJWEU1YVZ5V2xEb3BLajdOLUlBQjJvQk1uY0NMUmVGX3l6WjhzVFBSd291cUFTZkV6aGpPeGtRT052WUdMVF9SRndxWm42MHhfV1VrZWdmclk4RzNKal9lU2RFODlocmhyQWo0bFBrcE9SSnhpNDhhRUgtcjJYUG1kLW9TSkZKcjZZTkdDcVhCNFpyVjdlQTFuRTFzWG0yX3psX1FCb2dheTh1T01fdzhaM3VXV0szYUdaVFB1bEJfNFZkdXp3?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Uruguay recibirá al director de la OMPI Daren Tang para impulsar patentes e innovación</h3>
+          
+          
+          <div class="meta"><b>EL PAÍS Uruguay</b> · 16:01
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxQOXlfdlhLVnctLVdZUVlHLTFSN1FoZm9SQVNObWdUQThPMHBHRjNUVlYwdllWMXd0aVo2YUthV081dVBqbUgyZ1c5WVZYZnNscmdxY3NHMGVMMmFWOVJZM19mMFJtMlh5VVR6Ul9sRzIyeENTVm4wemF6bEVUZHd6anFWNGFKOWNfWWVidURTUmFtM2NMSDBTQ0d6UGJtWHc1TE9URUw5eGNURmw3Z2FySkJNSDg4bzA5dUIzSVJsdmFlSkpYRGVnT21sRTBoQdIB0wFBVV95cUxPejhBRnJrUU5vR1NjQ2Jid2RhelFWaDM0UGVHTnQ3MmFHVy05dExZZUJDY2ZnTTRLeU9kcEZJTVEzZi1aeFhldUQ3My1qSWs4MDFVT2dvTmxwSGpqNldTeFFyUmRzYkNiZk9FSGd0MGc4SUtpQlVDY1NmXzNwemJ5YjhaVDBhelRvNG04MDlUQzZKQ0Rwa3B5bXlwaGd5OU1WdElUNXJVMlR0UHJ0elQ2akNXYjJmckw3NnlVRFJZSmVkTDc2QU1yQ3ZhQmdLNEVjeG1z?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Frente Amplio anunció acto con Lula da Silva en la explanada de la IMM: le entregará el Premio José Mujica</h3>
+          
+          
+          <div class="meta"><b>subrayado.com.uy</b> · 15:15
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="finanzas">
+  <h2>Finanzas e inversión</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOSk5iaHo2bGhncVVXZEhfWXBFTF9ucGpaZVBNODR0b0s0SXdSclNSamlOOThIWTlQQXBaS1Y2SHlGRDVIc25PZE5Rb1RjTm1TaGJyUHRhS3VqTXYtdlY1ZG9YclIzWUxqY1J0Q1pNQTRwSktNOXpLcjV4ZnBDTDhnVVdYbENEQjRWRElha3psaUVMWkIxbUF1RkVVVW5sSVduWUU3Ni1RNEhoYkp1ZWNLaEw3UTHSAboBQVVfeXFMT2xrbm1teHpaN0xZWmswdUxXWHRxc2tJdHA3Mm9uTFdxR2lKQkQwSVJHS1NseFRrcHhUeWp4SGVLX2c3cVJLV0R2TTVWUnhkb2xsWllmaXpzb05FTE5UMDdvaXVWc21ZNlR4b3FDeHk1QjhHZzNqazZGYWx1T0ZCV0E2WkhDb3VpbkdrN1IyLUpHMkw2cE02bW9yOG1LdUJVUXl3NTNaeFhkdFNYMGZJU2ZwZE1TQnFtR1RR?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Rising tech stocks help Wall Street trim its big November loss</h3>
+          
+          
+          <div class="meta"><b>WATE 6 On Your Side</b> · 17:22
+            <span class="cobertura">5 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNRXZMVWJNOFRZTVY4dmJoMmZ4SURoeG90SmQ3RUcwd1JzU25DbmFfMEVUM0ptV1ZOOTZ5eW51cGxXVkVteHJnOGx1c1B6NGJKOFJKb2ZfRXVlYm93b1lCUWt3dHU3SlRaSFhBOVBkZF9icFVlTGEzYlNEQm9ESVZSZi1YMVl4NXJYUzYzNWNiR09uNXFMX3Q1OFdMbmlPeWVYUWZtMjdYZ1Z1bWFwaDRfT094QThWQkI5R29QY2Y1SkgxclBwN1NIQnVGVVg?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Wall Street ends up, led by rebounding Alphabet, other AI stocks</h3>
+          
+          
+          <div class="meta"><b>TradingView</b> · 18:25
+            <span class="cobertura">3 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMikAJBVV95cUxPckppUFJNRWx6MWZ5YzRkS1p4YmE3SWtvV3FqakRuRFM1Ql9iUEhKcjJQSTdsV2hYOTRuaUVfcFRsXzFLNGxnTVFtTnBRLUxKWkRpcmstRWhnSkM2a1BlMUV5WXlRVnlfUFBvQmZUYVZ4dlVNQlZtVGJJem5KQ3RCVE5TU0JmbjZQRktXOGFwMTVyZjhfRmN2bmRoNHNPSTdtbFVDZzlLWmprdlhfNXpqdE5neXdmd0M5Tk91OXBfLS05cGROLUlmRS1sUFZoSVRtczh2NHRiTWNNcXJQX0FnM0FGa21KbjdtWnYwZndMTHhPSnZlejFIelJJY1FBdHlMQVE4NzRldFgtS2ktWHRrdg?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Stock Market Today, Nov. 30: AI Stocks Rebound, but S&amp;P 500 and Nasdaq Post Worst November Since 2008</h3>
+          
+          
+          <div class="meta"><b>The Globe and Mail</b> · 18:58
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOZnNqN3BxYm40ZjJPd2xyZEdJcW84NHNYaXVtRW15UlIweVB4cmcyUThaVU85WkxRM2o0MEFkSWpTTzB4VHg0dXllSWZyNFU3U0NqcWFmeC1FLTZIVGJuWnFGRDd5UUFNSVZhUWNlRTlwVHpJNWlIZmNiUFR4aHpfdDFuby1wQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Wall Street climbs as AI stocks rebound from huge losses</h3>
+          
+          
+          <div class="meta"><b>Ticker News</b> · 18:35
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNalRxLTNPTk5IcjZkUGpaVnVyM3F4YllvX2dxWDR4N0xNTWlwaklnTlBsYlAzTDMtUVJVUlpiS2FEZUdDZ1o4MEpqUTN6RU9FanhLR21ydGo5VTNpUUtkN0hYN0c1b1VPb29sSkN1UFhOVHlZTmkzekxqSDdZVWRfd19aSEcxQzBBVTZGMzJaVW5sR2U2TjVmUnN4Z2tRZzZCNzVaVk9SOVJxbS00by1EWUtLYmZjcjNiVEJ0RS0wRVhpaUtiSlBtd21pbzlGbzV1ZUJrR2V1Nm9tT1dHM0ZpWXd3?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Más allá del ladrillo: por qué los inversores argentinos empiezan a mirar la economía real de Uruguay</h3>
+          
+          
+          <div class="meta"><b>FM Universo 97.3</b> · 18:32
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxObjgxcm92QXpSZHJNT2xmTzBzYl85cGRWR1RnNU9HV3dfRGZuaUxyS2tpdXpyZVhHNlpvdUo4Q0RQSDlDbGV1U05QS3M4NHZuaTFMeHduSnR4RHRpN0gtNldFay1SendyRkN4RFJMRmV1TTAzSGxQb1BtazRsWjdhQVdsQ1RLcE9IZFdtcGlodGxrakk?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Nasdaq ends +1.5%, Wall Street rises on AI trade bounce (SP500:)</h3>
+          
+          
+          <div class="meta"><b>Seeking Alpha</b> · 18:13
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>U.S. warns new Chinese rules pose &#39;heightened risks&#39; for businesses</h3>
+          <p>The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China.</p>
+          
+          <div class="meta"><b>CNBC</b> · 19:02
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Law firm that beat Trump&#39;s &#39;liberation day&#39; tariffs weighs suit against new proposed duties</h3>
+          <p>&#34;We&#39;re looking seriously at a challenge&#34; of Trump&#39;s new tariff plans, Liberty Justice Center Chairman and CEO Sara Albrecht told CNBC.</p>
+          
+          <div class="meta"><b>CNBC</b> · 19:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.ambito.com/economia/billeteras-virtuales-vs-plazo-fijo-noviembre-2026-cuanto-rinde-cada-opcion-y-donde-conviene-dejar-los-pesos-n6350766" target="_blank" rel="noopener">
+        <img src="https://media.ambito.com/p/a4dac3814fb59469b0959b85e1c39ff9/adjuntos/239/imagenes/043/690/0043690887/1200x675/823x578:843x598/plazo-fijo-freepik.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Billeteras virtuales vs. plazo fijo en noviembre 2026: cuánto rinde cada opción y dónde conviene dejar los pesos</h3>
+          <p>Las tasas de interés muestran diferencias entre las distintas alternativas para ahorrar. Algunas permiten obtener ganancias sin dejar de utilizar el dinero.</p>
+          
+          <div class="meta"><b>Ámbito</b> · 19:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="ciencia">
+  <h2>Ciencia</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOU1I4U19kS21jbk15SUJzUTFqQUNoRDc5SkU2XzNwbTR2LXJNVTJHNG1ZRTVfRkdMNVR1dVhLUERUbGtYWWk2SkFkMFJsYm5GUFlaZVg2UGdnQVhfNHE1QzdSNURtOEdnMy03S3BHcmxFUnNUeW9uUG0zeHU2SEFDc3RJVFBFZmVDWkhLb2VPQjJ5YXJfZ1dmUDIyNDRXQm1yOUNkdFBFZzd3MDU1QXhJSGJtTWNOTV9lb0pGaC03aEVIQWtPNUVNOWRsN2pxQdIB0wFBVV95cUxQM2J4alBZQ290VDVIU0ZlSl93OVdKTGRDX0FEUEIxMWVIWkU1Zlh1MHFlTE0tSVRXNTZxelNjUWpHNzNuckZUVGhtUjhVaXg0eW9yeHJhVnRSOXlOMzhIdzlLcWdFNGxlTkdjRzBBanNPOHRhcE5sLVY5Q28tZHJLR0xVN1E5ZEFhbjVYRWU4RVdIbVo5ZDZXQkhIWFViQlIxSU9PeEVpWjd6Y0N4bHBJYmg5b0dfcUdXWnZ0Ymd2YXNYOGhkVm5FUE1Naml5SXVMNEZV?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>EtsiBoys logra el segundo premio local del NASA Space Apps Challenge Sevilla 2026</h3>
+          
+          
+          <div class="meta"><b>Andalucía Información</b> · 12:46
+            <span class="cobertura">2 medios</span>
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/" target="_blank" rel="noopener">
+        <img src="https://www.quantamagazine.org/wp-content/uploads/2026/11/Qualia_PlatonicSpaces-crInbarKranz-Default.webp" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Does Behavior Emerge From Beyond the Physical World?</h3>
+          <p>The ‘Platonic space hypothesis,’ a provocative theory from a provocative biologist, aims to explain emergent behavior in novel life forms and agentic systems. The post Does Behavior Emerge From Beyond the Physical…</p>
+          
+          <div class="meta"><b>Quanta Magazine</b> · 12:14
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.sciencedaily.com/releases/2026/11/261130004225.htm" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>This bullet-stopping metal foam could make cars dramatically safer</h3>
+          <p>A lightweight metal foam could revolutionize automotive safety, with simulations showing reductions in crash severity of up to 94% compared with conventional designs. The material absorbs impact energy more effectively…</p>
+          
+          <div class="meta"><b>ScienceDaily</b> · 09:45
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.sciencedaily.com/releases/2026/11/261130004227.htm" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Scientists challenge a Nobel Prize-winning theory of how we hear</h3>
+          <p>New research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform…</p>
+          
+          <div class="meta"><b>ScienceDaily</b> · 09:34
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQdEs2UmVpZTktLUhEQmhJbFc0V0FnYllacWRJMmdUMUMtYW1xanJ4Njd6QjhQbnc3NlpESUtlRnhHQ1lmc1ZVYmNNWHFvcVdaTXU0c3hfYU1vSE5fZGZEU3JGdVZrc3g2UHZHMURCMnRIYmJ2OG1KTUVjMmhGcTdZbk1MQWZZeWd1YTFSZ0dzZjVMM1hTT09hUmwyNGZ2X19ZM0h1a1Y3MmN0LTIzYlBieTYxbVM3cndBYjFqRw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Depredadores gigantes del cielo: las aves que amenazaban a l</h3>
+          
+          
+          <div class="meta"><b>Diario del Sur</b> · 19:18
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSGlMTEZXSWNTNTF5TXhfSEtCWXkxZktiMzE3VExIeVZfaWVnN3ctcHQ0MnYwQ2psSEowQzEtSEk1dzNNSE9fNmhPSmFPR2NEYUdfQTZYMTlqdmQ5ZEkwQ1JoM2RKR0FONFhSQVVXcnZkU3lUUDY3NmQ5OUFHWUVXUWpjbnNBTFV1MzBwRXN5YVJIcU11SWpDV0xILWF1VFIxQ1NfTS1xQ3FWeldHTFBSWFpjVllrTDBVYmhmUG1ZZFJuQQ?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>¿La vida en la Tierra comenzó dos veces? El estudio científico que sorprende al mundo.</h3>
+          
+          
+          <div class="meta"><b>Diario del Sur</b> · 19:08
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPT19pV0d4SUxzMWp2enEyQng5TkNpdWdWZzVlMVpZSzM5ajZTVGhzaHJNWjgwMGZhc3dacGVMUDdtUEpmV0JKcHgwdGhSS044RmR4WWxfVzVWSzNhQjgxeDJSanFzQ09IVm5WYkk0N1R2eGRlX2xEMG53VW5Ic1dJZzBxcGdZZDhxa3RheXBsb0xMUG9Rb185Y1M4cU5WNHFaZk5fRXFtbkc0cFBGRHRJNmg0ZzBXRjN1dGVLa2tXdXJ4RkVGQ0ZEaXlpVVdVNl9Fb0ZmYkdHaHDSAdgBQVVfeXFMT09faVdHeElMczFqdnpxMkJ4OU5DaXVnVmc1ZTFaWUszOWo2U1Roc2hyTVo4MDBmYXN3WnBlTFA3bVBKZldCSnB4MHRoUktOOEZkeFlsX1c1VkszYUI4MXgyUmpxc0NPSFZuVmJJNDdUdnhkZV9sRDBud1VuSHNXSWcwcXBnWWQ4cWt0YXlwbG9MTFBvUW9fOWNTOHFOVjRxWmZOX0VxbW5HNHBQRkR0STZoNGcwV0YzdXRlS2trV3VyeEZFRkNGRGl5aVVXVTZfRW9GZmJHR2hw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Lima fue sede del congreso Flasog 2026 que reunió avances en salud femenina</h3>
+          
+          
+          <div class="meta"><b>El Comercio Perú</b> · 18:35
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPNXpjN1c3Snd2QnY1WXdwd0p3VTNqRElmQlBKMmljOHIyV2RNXzdVUnpWbFcxczRSSkZ5Y3JLX2ZubzUzYmRIVTREMlJTNVhybnlFZ002cmxPMDFleEI4OXM1SjhTTHkwVF9SVDhmdnJMSUVfeDFJTWpmOF81X09paGhHc2NkYUkwdTVEaVN2OGdsa2VUbXBwMWhtelFZWUw4bEVSTHRWdVhUMGdyMVE?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Comida espacial: La NASA probará cultivo espacial con Ohalo III</h3>
+          
+          
+          <div class="meta"><b>FayerWayer</b> · 18:25
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNaXVkaWM0YllxMWxYMHdKWS1YbkkydEF1VXFBa1RPZWxWc0VUWDdvSm5oWko0NkhIeEdRMENwcXNSeDlIWDN1NURNOUpGLTdoN0dVR29BanBvSmJVVjA2WHdpNWZ1M1JkZjFsXzd6bG54b1hTbEpfeFNyWGtpeVhSWFAxSmF0bWN0alY0R3c4dU9MT2g0TzA2NFRWakhid0c4M1d6YUdBaUVfcndvTlhHZTJiakFmMHhxX1VBLW9SWUZPVll1d3I4TWNxQi0wcDdMbDFzWWY1WFBrTGs4UE1UYzV30gHnAUFVX3lxTE5Ba1ZkMm8xZUdJaDJnWTFYRjFselBheURTNkgyaEVGVkg5VXc2dUJKZkxLaWtFMHUzVUwtZ19hZXA5NTR4YlJ1bEtTWXY2SldMRU9aaTd4N0ZfaUNmcDZFbU1rUHc5U1RMY3pmS3VpUlg3bDhZUC1Sc1VJOXA4dnBzdl9RVlk1WXIyUTRKZG9TN3h2TDVOZmpzNUxkSzVhYWZyTzEzazFaeWdPTVVvckhhc2ltc2pzUUMxdTd3WnFaZ3FuOURIUVF0eElNeWpSOE0yMGx2eUJtTzZPbUlteHdjcllyU28yaw?oc=5" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Galletitas hechas con plástico reciclado: la propuesta de científicos de EE. UU. para alimentar astronautas</h3>
+          
+          
+          <div class="meta"><b>Noticias Ambientales</b> · 17:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+
+</main>
+
+<footer>
+  <div>Generado el lunes 30 de noviembre de 2026, 19:30 (hora Uruguay)</div>
+  <div>
+    
+    <a href="index.html">Otros días</a> · <a href="../index.html">Panorama de hoy</a>
+    
+  </div>
+  
+  <div class="fallidas">Fuentes que hoy no respondieron: Google News «IA &#34;creación de contenido&#34; OR IA automatización trabajo» (IA y tecnología) · Google News «película rodaje director» (Cine y series) · Agencia SINC (Ciencia)</div>
+  
+</footer>
+
+<script>
+  // Resalta en la barra la categoría que estás leyendo
+  const enlaces = [...document.querySelectorAll("nav.chips a")];
+  const secciones = enlaces
+    .map(a => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  const observador = new IntersectionObserver(entradas => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      enlaces.forEach(a => a.classList.toggle(
+        "activo", a.getAttribute("href") === "#" + e.target.id));
+      const activo = document.querySelector("nav.chips a.activo");
+      if (activo) activo.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    }
+  }, { rootMargin: "-15% 0px -75% 0px" });
+  secciones.forEach(s => observador.observe(s));
+</script>
+
+</body>
+</html>
