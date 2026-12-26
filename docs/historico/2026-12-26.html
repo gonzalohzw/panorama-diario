@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F2F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030826" media="(prefers-color-scheme: dark)">
+<title>El Panorama — 26/12/2026</title>
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="apple-touch-icon" href="../icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Estructura original del panorama, con la estética de Goyete (goyete.uy):
+     azul noche + coral + azul acero, Playfair Display donde va serif y
+     Lexend donde va sans. Modo claro = la misma paleta en papel. */
+  :root {
+    --fondo: #F2F2F2;
+    --tarjeta: #ffffff;
+    --tinta: #030826;
+    --tinta-suave: #4A5573;
+    --borde: #E0E0E0;
+    --acento: #F14C4B;
+    --acento-texto: #C93938;
+    --acento-suave: rgba(241, 76, 75, .10);
+    --grilla: rgba(3, 8, 38, .05);
+    --sombra: 0 1px 3px rgba(3, 8, 38, .06), 0 4px 14px rgba(3, 8, 38, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #030826;
+      --tarjeta: #0C1132;
+      --tinta: #F2F2F2;
+      --tinta-suave: #7A8FB5;
+      --borde: #1D2347;
+      --acento: #F14C4B;
+      --acento-texto: #F4706F;
+      --acento-suave: rgba(241, 76, 75, .14);
+      --grilla: rgba(255, 255, 255, .035);
+      --sombra: 0 1px 3px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--fondo);
+    background-image:
+      linear-gradient(var(--grilla) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grilla) 1px, transparent 1px);
+    background-size: 72px 72px;
+    color: var(--tinta);
+    font-family: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .cabecera { padding: 26px 18px 14px; text-align: center; }
+  .marca {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 34px; font-weight: 700; letter-spacing: -.5px;
+  }
+  .marca span { color: var(--acento); }
+  .fecha-dia {
+    margin-top: 4px; color: var(--tinta-suave);
+    font-size: 14px;
+  }
+  .aviso-historico {
+    margin: 10px auto 0; display: inline-block;
+    background: var(--acento-suave); color: var(--acento-texto);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .aviso-historico a { text-decoration: underline; }
+
+  nav.chips {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 8px; overflow-x: auto;
+    padding: 10px 18px;
+    background: color-mix(in srgb, var(--fondo) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
+    scrollbar-width: none;
+  }
+  nav.chips::-webkit-scrollbar { display: none; }
+  nav.chips a {
+    flex: 0 0 auto;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    font-size: 13.5px; font-weight: 600; color: var(--tinta-suave);
+    transition: all .15s;
+  }
+  nav.chips a.activo, nav.chips a:hover {
+    background: var(--acento); border-color: var(--acento); color: #fff;
+  }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 22px 18px 40px; }
+
+  section { scroll-margin-top: 64px; margin-bottom: 38px; }
+  h2 {
+    font-size: 21px; font-weight: 800; letter-spacing: -.3px;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ""; width: 5px; height: 22px; border-radius: 3px;
+    background: var(--acento); flex: 0 0 auto;
+  }
+
+  .editorial {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 26px;
+    font-size: 16.5px; line-height: 1.55;
+  }
+
+  .destacados ol { list-style: none; counter-reset: destacado; }
+  .destacados li { counter-increment: destacado; }
+  .destacados a {
+    display: grid; grid-template-columns: 44px 1fr; gap: 12px;
+    align-items: baseline;
+    padding: 13px 6px; border-bottom: 1px solid var(--borde);
+  }
+  .destacados li:last-child a { border-bottom: none; }
+  .destacados a::before {
+    content: counter(destacado);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--acento); text-align: center; line-height: 1;
+  }
+  .destacados .titular { font-size: 17px; font-weight: 700; line-height: 1.3; display: block; }
+  .destacados .meta { margin-top: 4px; }
+
+  .tarjetas { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px)  { .tarjetas { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px)  { .tarjetas { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--sombra);
+    transition: transform .15s;
+  }
+  @media (hover: hover) { .tarjeta:hover { transform: translateY(-2px); } }
+  .tarjeta img {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+    background: var(--borde);
+  }
+  .tarjeta .cuerpo { padding: 13px 15px 15px; }
+  .tarjeta h3 { font-size: 16px; font-weight: 600; line-height: 1.32; }
+  .tarjeta p { margin-top: 6px; font-size: 14px; font-weight: 300; color: var(--tinta-suave); }
+  .resumen-ia {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--acento-suave); font-size: 13.5px;
+  }
+  .meta {
+    margin-top: 9px; font-size: 12.5px; color: var(--tinta-suave);
+    display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center;
+  }
+  .meta b { color: var(--acento-texto); font-weight: 600; }
+  .cobertura {
+    background: var(--acento-suave); color: var(--acento-texto);
+    border-radius: 999px; padding: 1.5px 8px; font-weight: 600; font-size: 11.5px;
+  }
+  .vacio { color: var(--tinta-suave); font-size: 14.5px; padding: 4px 2px; }
+
+  footer {
+    border-top: 1px solid var(--borde);
+    padding: 22px 18px 46px; text-align: center;
+    color: var(--tinta-suave); font-size: 13px; line-height: 1.7;
+  }
+  footer a { color: var(--acento-texto); font-weight: 600; }
+  .fallidas { font-size: 12px; max-width: 640px; margin: 8px auto 0; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="marca">El Panorama<span>.</span></div>
+  <div class="fecha-dia">Sábado 26 de diciembre de 2026</div>
+  
+  <div class="aviso-historico">
+    Panorama del 26/12/2026 · <a href="../index.html">volver a hoy</a>
+  </div>
+  
+</header>
+
+<nav class="chips" id="chips">
+  <a href="#destacados" class="activo">Destacados</a>
+  
+  <a href="#marketing">Marketing y publicidad</a>
+  
+  <a href="#ia-tecnologia">IA y tecnología</a>
+  
+  <a href="#cine-series">Cine y series</a>
+  
+  <a href="#musica">Música</a>
+  
+  <a href="#futbol">Fútbol</a>
+  
+  <a href="#uruguay">Uruguay</a>
+  
+  <a href="#finanzas">Finanzas e inversión</a>
+  
+  <a href="#ciencia">Ciencia</a>
+  
+</nav>
+
+<main>
+
+
+
+<section id="destacados" class="destacados">
+  <h2>Destacados del día</h2>
+  <ol>
+    
+    <li>
+      <a href="https://www.montevideo.com.uy/auc.aspx?986811" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">“Pelea puntual”: qué dijeron el jefe de Policía y el fiscal sobre crimen en Punta del Este</span>
+          <span class="meta"><b>Montevideo Portal</b> · 12:12 · Uruguay
+            
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://www.xataka.com/analisis/motorola-edge-70-plus-analisis-caracteristicas-precio-especificaciones" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Motorola Edge 70 Plus, análisis: la batería y la pantalla lo son casi todo, para bien y para mal</span>
+          <span class="meta"><b>Xataka</b> · 12:00 · IA y tecnología
+            
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://www.espinof.com/divulgacion/creo-que-no-hay-nada-igual-al-cine-accion-uganda-nigeria-efectos-especiales-paint-espectaculo-encima-todo" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Creo que no hay nada igual al cine de acción de Uganda y Nigeria. Efectos especiales con el paint y espectáculo por encima de todo</span>
+          <span class="meta"><b>Espinof</b> · 12:00 · Cine y series
+            
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://techcrunch.com/2026/12/26/the-18-top-ag-food-energy-and-clean-tech-startups-from-disrupt-startup-battlefield/" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">The 18 top ag, food, energy, and clean tech startups from Disrupt Startup Battlefield</span>
+          <span class="meta"><b>TechCrunch</b> · 12:00 · IA y tecnología
+            
+          </span>
+        </span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="https://www.montevideo.com.uy/auc.aspx?986810" target="_blank" rel="noopener">
+        <span>
+          <span class="titular">Avistan un buque de guerra de EE. UU. en costas de Cuba en medio de crecientes tensiones</span>
+          <span class="meta"><b>Montevideo Portal</b> · 11:52 · Uruguay
+            
+          </span>
+        </span>
+      </a>
+    </li>
+    
+  </ol>
+</section>
+
+
+<section id="marketing">
+  <h2>Marketing y publicidad</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.marketingdirecto.com/digital-general/social-media-marketing/perfiles-instagram-pegaron-estiron-espana-2026" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Los 10 perfiles de Instagram que más pegaron el estirón en España durante el año 2026</h3>
+          <p>La lista de perfiles de Instagram que más crecieron en España durante el último año está dominada por los futbolistas. La entrada Los 10 perfiles de Instagram que más pegaron el estirón en España durante el año 2026 se…</p>
+          
+          <div class="meta"><b>Marketing Directo</b> · 08:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.marketingdirecto.com/imprescindibles/social-media/como-aplicar-seo-redes-sociales" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>¿Cómo aplicar SEO en Redes Sociales?</h3>
+          <p>Descubre cómo implementar técnicas de SEO en redes sociales para aumentar tu alcance, mejorar tu presencia online y conectar con tu audiencia. La entrada ¿Cómo aplicar SEO en Redes Sociales? se publicó primero en…</p>
+          
+          <div class="meta"><b>Marketing Directo</b> · 06:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="ia-tecnologia">
+  <h2>IA y tecnología</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.xataka.com/analisis/motorola-edge-70-plus-analisis-caracteristicas-precio-especificaciones" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/fd30ef/img_6924-2/1024_2000.jpeg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Motorola Edge 70 Plus, análisis: la batería y la pantalla lo son casi todo, para bien y para mal</h3>
+          <p>La gama media es un caramelo envenenado: es la franja de precios favorita de quienes se compran un móvil en España, pero hay tantos modelos que se corre el riesgo de ser uno más. No diferenciarse. A veces, ni siquiera…</p>
+          
+          <div class="meta"><b>Xataka</b> · 12:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://techcrunch.com/2026/12/26/the-18-top-ag-food-energy-and-clean-tech-startups-from-disrupt-startup-battlefield/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>The 18 top ag, food, energy, and clean tech startups from Disrupt Startup Battlefield</h3>
+          <p>Every year, TechCrunch’s Startup Battlefield pitch contest draws thousands of applicants. Here are the best startups in the food/agtech and clean energy categories.</p>
+          
+          <div class="meta"><b>TechCrunch</b> · 12:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.xataka.com/movilidad/china-va-a-grande-transforma-estacion-tren-nanjing-siete-horas-4-000-obreros" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/639afb/obras-ferroviarias-con-maquinaria-pesada/1024_2000.jpeg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>China repite la hazaña de 2018: más de 4.000 obreros para renovar la estación de Nanjing en menos de siete horas</h3>
+          <p>Lo de China con la construcción de infraestructuras a veces no son meros trabajos de albañilería sino algo parecido a la natación sincronizada, pero aplicado a la obra. Y para muestra, una que acaba de terminar hace…</p>
+          
+          <div class="meta"><b>Xataka</b> · 11:30
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit" target="_blank" rel="noopener">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&amp;#038;strip=all&amp;#038;crop=0,0,100,100" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>One company says Congress just gave it a green light for deep-sea mining</h3>
+          <p>The Trump administration just certified one company&#39;s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats and lawmakers from other countries have…</p>
+          
+          <div class="meta"><b>The Verge</b> · 10:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.theverge.com/transportation/1061145/europe-evs-bmw-ix3-mercedes-glc-us-tariffs" target="_blank" rel="noopener">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2228882579.jpg?quality=90&amp;#038;strip=all&amp;#038;crop=0,0,100,100" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Europe finally builds world-class EVs — but will Americans pay the price?</h3>
+          <p>Driven gently, the 2027 BMW iX3 50 xDrive can range for a class-whipping 430 miles in the real world, about 130 more than a Tesla Model Y Performance - enough for useful extra hours on the road before you recharge,…</p>
+          
+          <div class="meta"><b>The Verge</b> · 09:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>A look back at the European unicorns of 2026</h3>
+          <p>57 new unicorns were born out of Europe in 2026 — more than one a week.</p>
+          
+          <div class="meta"><b>TechCrunch</b> · ayer 20:45
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="cine-series">
+  <h2>Cine y series</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.espinof.com/divulgacion/creo-que-no-hay-nada-igual-al-cine-accion-uganda-nigeria-efectos-especiales-paint-espectaculo-encima-todo" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/9d9845/wakaliwood-cine-accion/1024_2000.jpeg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Creo que no hay nada igual al cine de acción de Uganda y Nigeria. Efectos especiales con el paint y espectáculo por encima de todo</h3>
+          <p>Nollywood es el nombre que se le da a la producción cinematográfica nigeriana. Aunque nosotros no hayamos oído hablar mucho de ello, es una de las industrias más prolíficas de cine en el mundo, da empleo a más de un…</p>
+          
+          <div class="meta"><b>Espinof</b> · 12:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.espinof.com/criticas/he-visto-vengadores-doomsday-realidad-me-he-pasado-pipa-cine-solo-te-hace-falta-ir-cero-expectativas-bolsa-chucherias" target="_blank" rel="noopener">
+        <img src="https://i.blogs.es/bf9388/doomsday/1024_2000.jpeg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>He visto &#39;Vengadores: Doomsday&#39; y, en realidad, yo me lo he pasado pipa con lo último de Marvel. Solo hace falta ir al cine con cero expectativas y una bolsa de chucherías</h3>
+          <p>Lo de &#39;Vengadores: Doomsday&#39; es un pifostio. Lo cierto es que tengo una relación complicada con Marvel y en los últimos años me he desconectado tremendamente del cine de superhéroes. Ha sido gracias a los visionados…</p>
+          
+          <div class="meta"><b>Espinof</b> · 10:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://variety.com/2026/film/news/shah-rukh-khan-king-lose-sequence-shorter-runtime-1236984527/" target="_blank" rel="noopener">
+        <img src="https://variety.com/wp-content/uploads/2026/12/King-trailer-image-grab.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Shah Rukh Khan’s ‘King’ to Lose Sequence Following Legal Notice, Runtime Also Reduced as Indian Politician Attacks Film</h3>
+          <p>Bollywood star Shah Rukh Khan’s action thriller “King” is losing a fight scene set around the Hindu festival of Durga Puja two days after opening in theaters, according to a certification document, following religious…</p>
+          
+          <div class="meta"><b>Variety</b> · 08:05
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.indiewire.com/news/breaking-news/harry-potter-hbo-series-splits-critics-jk-rowling-trans-views-1235239462/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>HBO’s ‘Harry Potter’ Series Splits Critics: It’s Either ‘Spellbinding’ or a ‘Cash Grab,’ as Reviewers Grapple with J.K. Rowling’s Anti-Trans Views</h3>
+          <p>Here&#39;s what critics are saying about the cable network&#39;s hugely expensive boy wizard reboot.</p>
+          
+          <div class="meta"><b>IndieWire</b> · ayer 22:24
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://variety.com/2026/tv/news/savannah-guthrie-nancy-christmas-eve-message-hole-hearts-1236984473/" target="_blank" rel="noopener">
+        <img src="https://variety.com/wp-content/uploads/2026/02/MixCollage-07-Feb-2026-04-59-PM-7118.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Savannah Guthrie Remembers Her Mother in Christmas Eve Message: ‘A Hole in Our Hearts That Will Never Be Filled’</h3>
+          <p>Savannah Guthrie sent a Christmas Eve wish in memory of her mom Nancy. “A hole in our hearts that will never be filled — this day and every day. Bring her home,” she wrote Dec. 24 on Instagram. Guthrie, the longtime…</p>
+          
+          <div class="meta"><b>Variety</b> · ayer 19:40
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>‘King’ Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop</h3>
+          <p>Hindi cinema icon Shah Rukh Khan continues his downward slide into monotonous action with a nearly four-hour slog.</p>
+          
+          <div class="meta"><b>IndieWire</b> · ayer 18:23
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="musica">
+  <h2>Música</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.billboard.com/culture/product-recommendations/la-rams-seattle-seahawks-watch-nfl-christmas-live-online-free-1236412972/" target="_blank" rel="noopener">
+        <img src="https://www.billboard.com/wp-content/uploads/2024/11/directv-stream.png?w=512&amp;amp;h=512&amp;amp;crop=1" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Los Angeles Rams vs. Seattle Seahawks: Here’s Where to Watch NFL on Christmas Day Game Live Online Free</h3>
+          <p>Livestream the NFL holiday game on Friday, Dec. 25 — watch online free.</p>
+          
+          <div class="meta"><b>Billboard</b> · ayer 20:15
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="futbol">
+  <h2>Fútbol</h2>
+  
+  <p class="vacio">Hoy no entraron notas en esta categoría.</p>
+  
+</section>
+
+<section id="uruguay">
+  <h2>Uruguay</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.montevideo.com.uy/auc.aspx?986811" target="_blank" rel="noopener">
+        <img src="https://imagenes.montevideo.com.uy/imgnoticias/202612/_W620/984285.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>“Pelea puntual”: qué dijeron el jefe de Policía y el fiscal sobre crimen en Punta del Este</h3>
+          <p>El joven de 24 años intercedió en una riña y recibió dos disparos; hay un detenido, que sería imputado por encubrimiento, y dos buscados. El joven de 24 años intercedió en una riña y recibió dos disparos; hay un…</p>
+          
+          <div class="meta"><b>Montevideo Portal</b> · 12:12
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.montevideo.com.uy/auc.aspx?986810" target="_blank" rel="noopener">
+        <img src="https://imagenes.montevideo.com.uy/imgnoticias/202612/_W620/984328.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Avistan un buque de guerra de EE. UU. en costas de Cuba en medio de crecientes tensiones</h3>
+          <p>Pasajeros de un crucero captaron imágenes de la embarcación militar, cuya presencia fue atribuida a ejercicios de entrenamiento. Pasajeros de un crucero captaron imágenes de la embarcación militar, cuya presencia fue…</p>
+          
+          <div class="meta"><b>Montevideo Portal</b> · 11:52
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://ladiaria.com.uy/mundo/articulo/2026/12/reforma-electoral-en-argentina-reglas-de-juego-al-paso/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Reforma electoral en Argentina: reglas de juego al paso</h3>
+          <p>La reforma impulsada por Javier Milei modifica las condiciones de competencia de cara a 2027. En general, los partidos políticos pueden contar con varias vías para obtener una ventaja electoral. Se puede construir una…</p>
+          
+          <div class="meta"><b>la diaria</b> · 01:25
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://ladiaria.com.uy/mundo/articulo/2026/12/un-campo-minado-por-que-alemania-se-plantea-ilegalizar-a-la-ultraderechista-afd-y-que-opciones-tiene-de-lograrlo/" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Un campo minado: por qué Alemania se plantea ilegalizar a la ultraderechista AfD y qué opciones tiene de lograrlo</h3>
+          <p>La cámara regional del Parlamento alemán ha aprobado la creación de una comisión para evaluar una prohibición del partido ultra, que el canciller Merz rechaza; una ilegalización sería un proceso largo, incierto y con…</p>
+          
+          <div class="meta"><b>la diaria</b> · 01:20
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="finanzas">
+  <h2>Finanzas e inversión</h2>
+  
+  <div class="tarjetas">
+    
+    <article class="tarjeta">
+      <a href="https://www.cnbc.com/make-it/2026/12/26/should-we-leave-nyc-and-raise-our-kids-in-the-countryside.html" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Decide this for me! Should we ditch NYC with our 2 young kids for life in the countryside?</h3>
+          <p>Decision coach Nell McShane Wulfhart weighs in on this reader question in the first installment of her advice column on CNBC Make It &#34;Decide This for Me!&#34;</p>
+          
+          <div class="meta"><b>CNBC</b> · 11:06
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html" target="_blank" rel="noopener">
+        
+        <div class="cuerpo">
+          <h3>Buffett&#39;s children remain in control at Berkshire... for now</h3>
+          <p>The Estate of Warren E. Buffett is now the official owner of Berkshire Hathaway shares representing nearly 30% of the shareholders&#39; voting power.</p>
+          
+          <div class="meta"><b>CNBC</b> · 10:52
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.ambito.com/economia/plazo-fijo-pesos-cuanto-tengo-que-invertir-antes-fin-ano-ganar-100000-enero-2027-n6358596" target="_blank" rel="noopener">
+        <img src="https://media.ambito.com/p/ed834ac2b74589a8fd066fe32e11bc86/adjuntos/239/imagenes/043/749/0043749396/1200x675/1020x682:1040x702/plazo-fijo-freepik.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Plazo fijo en pesos: cuánto tengo que invertir antes de fin de año para ganar $100.000 en enero 2027</h3>
+          <p>El Banco Nación ofrece una tasa diferencial para los depósitos constituidos por home banking o BNA+. Qué rendimiento ofrece la operación por sucursal.</p>
+          
+          <div class="meta"><b>Ámbito</b> · 09:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+    <article class="tarjeta">
+      <a href="https://www.ambito.com/economia/estos-seran-los-trabajos-mas-buscados-2027-cuales-pagan-14-millones-al-mes-y-como-acceder-ellos-n6359314" target="_blank" rel="noopener">
+        <img src="https://media.ambito.com/p/54ceb72819697a073854d1b50a442a1c/adjuntos/239/imagenes/043/853/0043853685/1200x675/smart/oficios-del-futuro-maquinas-y-naturaleza.png" alt="" loading="lazy" onerror="this.remove()">
+        <div class="cuerpo">
+          <h3>Estos serán los trabajos más buscados en 2027: cuáles pagan $14 millones al mes y cómo acceder a ellos</h3>
+          <p>La inteligencia artificial y la automatización están redefiniendo las necesidades de contratación de las empresas. Especialistas identifican oportunidades para los profesionales argentinos, tanto en el mercado local…</p>
+          
+          <div class="meta"><b>Ámbito</b> · 07:00
+            
+          </div>
+        </div>
+      </a>
+    </article>
+    
+  </div>
+  
+</section>
+
+<section id="ciencia">
+  <h2>Ciencia</h2>
+  
+  <p class="vacio">Hoy no entraron notas en esta categoría.</p>
+  
+</section>
+
+
+</main>
+
+<footer>
+  <div>Generado el sábado 26 de diciembre de 2026, 12:41 (hora Uruguay)</div>
+  <div>
+    
+    <a href="index.html">Otros días</a> · <a href="../index.html">Panorama de hoy</a>
+    
+  </div>
+  
+  <div class="fallidas">Fuentes que hoy no respondieron: Google News «&#34;campaña publicitaria&#34; OR &#34;campaña de publicidad&#34;» (Marketing y publicidad) · Google News «&#34;social media&#34; marketing trends» (Marketing y publicidad) · Google News «OpenAI OR Anthropic OR &#34;Google AI&#34; OR Gemini OR ChatGPT OR Claude» (IA y tecnología) · Google News «advertising industry campaign» (Marketing y publicidad) · Google News «&#34;inteligencia artificial&#34; herramientas» (IA y tecnología) · Google News «serie temporada OR streaming Netflix OR HBO OR Disney» (Cine y series) · Google News «película rodaje director» (Cine y series) · Google News «redes sociales tendencias contenido» (Marketing y publicidad) · Google News «AI tools content creation» (IA y tecnología) · Google News «Peñarol OR Nacional fútbol» (Fútbol) · Google News «estreno película OR cine industria» (Cine y series) · Google News «&#34;marketing digital&#34; OR publicidad industria» (Marketing y publicidad) · Google News «IA &#34;creación de contenido&#34; OR IA automatización trabajo» (IA y tecnología) · Google News «lanzamiento álbum OR nuevo disco» (Música) · Google News «Oasis banda» (Música) · Google News «gira conciertos OR &#34;industria musical&#34;» (Música) · Google News «Montevideo OR Uruguay anuncio» (Uruguay) · Google News «mercados inversión OR &#34;bolsa de valores&#34;» (Finanzas e inversión) · Google News «economía Uruguay OR &#34;dólar Uruguay&#34;» (Finanzas e inversión) · Google News «&#34;Champions League&#34; OR &#34;fútbol internacional&#34; OR Libertadores» (Fútbol) · Google News «Oasis band tour» (Música) · Agencia SINC (Ciencia) · Google News «&#34;selección uruguaya&#34; OR Uruguay eliminatorias» (Fútbol) · Google News «&#34;fútbol uruguayo&#34; OR &#34;campeonato uruguayo&#34;» (Fútbol) · Google News «Uruguay actualidad gobierno OR economía OR sociedad» (Uruguay) · Google News «descubrimiento científico OR investigación estudio» (Ciencia) · Google News «salud avance médico OR medioambiente» (Ciencia) · Google News «&#34;stock market&#34; OR &#34;wall street&#34; OR inflation OR &#34;interest rates&#34;» (Finanzas e inversión) · Google News «espacio NASA OR astronomía» (Ciencia)</div>
+  
+</footer>
+
+<script>
+  // Resalta en la barra la categoría que estás leyendo
+  const enlaces = [...document.querySelectorAll("nav.chips a")];
+  const secciones = enlaces
+    .map(a => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  const observador = new IntersectionObserver(entradas => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      enlaces.forEach(a => a.classList.toggle(
+        "activo", a.getAttribute("href") === "#" + e.target.id));
+      const activo = document.querySelector("nav.chips a.activo");
+      if (activo) activo.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    }
+  }, { rootMargin: "-15% 0px -75% 0px" });
+  secciones.forEach(s => observador.observe(s));
+</script>
+
+</body>
+</html>
